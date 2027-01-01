@@ -1,8 +1,12 @@
-# OmniCrawl
+# OmniCrawl · 小蜗
 
 **默认安全、会看脸色、零运行时依赖的克制型 Python 爬虫核心。**
 
+> 小名 **小蜗**：不抢、不撞、不乱爬；先守规矩，再慢慢把正文带回家。
+
 > A security-first, self-aware polite web crawler core built purely on the Python 3.11+ standard library.
+
+> **使用前请阅读 [免责声明 DISCLAIMER.md](DISCLAIMER.md)**：本项目按“现状”提供，不附带任何明示或默示担保；使用者须自行确保合法合规，并自行承担使用责任。免责声明不构成法律意见，也不能替代专业律师意见。
 
 OmniCrawl 不追求暴力扫货或绕过反爬，而是把分布式系统里的**安全边界、拥塞控制、熔断保护与可解释观测**放进一个轻量、透明、可审计的开源内核里：
 
@@ -111,7 +115,7 @@ omni crawl https://docs.internal.example/ \
 
 ## 安全与合规边界
 
-详见 [SECURITY.md](SECURITY.md)。
+详见 [SECURITY.md](SECURITY.md) 与 [免责声明 DISCLAIMER.md](DISCLAIMER.md)。技术防护、`robots.txt` 检查与限速不构成法律意见，也不保证任何特定采集用途合法或合规。
 
 ## 开发与测试
 

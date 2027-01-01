@@ -8,7 +8,7 @@ version = "0.5.0"
 description = "Security-first, self-aware polite web crawler core built on Python standard library."
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "DISCLAIMER.md"]
 requires-python = ">=3.11"
 authors = [{ name = "OmniCrawl Contributors" }]
 keywords = ["crawler", "scraper", "ssrf", "adaptive-throttling", "circuit-breaker", "readability"]
