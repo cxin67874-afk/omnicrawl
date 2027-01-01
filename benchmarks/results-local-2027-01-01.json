@@ -1,0 +1,339 @@
+{
+  "benchmark": "omnicrawl-local-loopback-only",
+  "generated_at": "2027-01-01T07:52:49+00:00",
+  "python": "3.12.16",
+  "network_scope": "127.0.0.1 mock HTTP servers only; no public internet requests",
+  "workload": {
+    "hosts": 3,
+    "pages_per_host": 4,
+    "total_pages": 12,
+    "server_latency_ms": 120.0,
+    "before_mode": "workers=1, max_per_host=1, keepalive=False, adaptive=False",
+    "after_mode": "workers=4, max_per_host=1, keepalive=True, adaptive=True, SQLite SiteBrain"
+  },
+  "throughput": {
+    "before": {
+      "elapsed_s": 1.59,
+      "pages_fetched": 12,
+      "useful_pages": 12,
+      "failed_pages": 0,
+      "queue_remaining": 0,
+      "workers": 1,
+      "max_per_host": 1,
+      "keepalive": false,
+      "brain_enabled": false,
+      "max_concurrency_global": 1,
+      "max_concurrency_per_host": {
+        "a.localhost:52344": 1,
+        "b.localhost:52345": 1,
+        "c.localhost:52346": 1
+      },
+      "server_total_requests": 12,
+      "server_tcp_connections_accepted": 12,
+      "server_tcp_reuse_rate": 0.0,
+      "pool_connections_created": 0,
+      "pool_connections_reused": 0,
+      "pool_tcp_reuse_rate": 0.0,
+      "per_host": {
+        "a": {
+          "requests": 4,
+          "tcp_connections_accepted": 4,
+          "requests_per_tcp_connection": 1.0,
+          "server_max_concurrent_requests": 1
+        },
+        "b": {
+          "requests": 4,
+          "tcp_connections_accepted": 4,
+          "requests_per_tcp_connection": 1.0,
+          "server_max_concurrent_requests": 1
+        },
+        "c": {
+          "requests": 4,
+          "tcp_connections_accepted": 4,
+          "requests_per_tcp_connection": 1.0,
+          "server_max_concurrent_requests": 1
+        }
+      },
+      "failed_page_details": []
+    },
+    "after": {
+      "elapsed_s": 0.59,
+      "pages_fetched": 12,
+      "useful_pages": 12,
+      "failed_pages": 0,
+      "queue_remaining": 0,
+      "workers": 4,
+      "max_per_host": 1,
+      "keepalive": true,
+      "brain_enabled": true,
+      "max_concurrency_global": 3,
+      "max_concurrency_per_host": {
+        "a.localhost:52372": 1,
+        "b.localhost:52373": 1,
+        "c.localhost:52374": 1
+      },
+      "server_total_requests": 12,
+      "server_tcp_connections_accepted": 3,
+      "server_tcp_reuse_rate": 0.75,
+      "pool_connections_created": 3,
+      "pool_connections_reused": 9,
+      "pool_tcp_reuse_rate": 0.75,
+      "per_host": {
+        "a": {
+          "requests": 4,
+          "tcp_connections_accepted": 1,
+          "requests_per_tcp_connection": 4.0,
+          "server_max_concurrent_requests": 1
+        },
+        "b": {
+          "requests": 4,
+          "tcp_connections_accepted": 1,
+          "requests_per_tcp_connection": 4.0,
+          "server_max_concurrent_requests": 1
+        },
+        "c": {
+          "requests": 4,
+          "tcp_connections_accepted": 1,
+          "requests_per_tcp_connection": 4.0,
+          "server_max_concurrent_requests": 1
+        }
+      },
+      "failed_page_details": []
+    },
+    "elapsed_speedup": 2.69
+  },
+  "anomaly_breaker": {
+    "scenario": "host a always returns HTTP 429 with Retry-After: 30; hosts b/c return useful pages",
+    "before": {
+      "elapsed_s": 30.26,
+      "pages_fetched": 2,
+      "useful_pages": 0,
+      "failed_pages": 2,
+      "queue_remaining": 10,
+      "workers": 1,
+      "max_per_host": 1,
+      "keepalive": false,
+      "brain_enabled": false,
+      "max_concurrency_global": 1,
+      "max_concurrency_per_host": {
+        "a.localhost:52383": 1
+      },
+      "server_total_requests": 2,
+      "server_tcp_connections_accepted": 2,
+      "server_tcp_reuse_rate": 0.0,
+      "pool_connections_created": 0,
+      "pool_connections_reused": 0,
+      "pool_tcp_reuse_rate": 0.0,
+      "per_host": {
+        "a": {
+          "requests": 2,
+          "tcp_connections_accepted": 2,
+          "requests_per_tcp_connection": 1.0,
+          "server_max_concurrent_requests": 1
+        },
+        "b": {
+          "requests": 0,
+          "tcp_connections_accepted": 0,
+          "requests_per_tcp_connection": 0.0,
+          "server_max_concurrent_requests": 0
+        },
+        "c": {
+          "requests": 0,
+          "tcp_connections_accepted": 0,
+          "requests_per_tcp_connection": 0.0,
+          "server_max_concurrent_requests": 0
+        }
+      },
+      "failed_page_details": [
+        {
+          "url": "http://a.localhost:52383/a/p/1",
+          "status": 429,
+          "error": "HTTP 429"
+        },
+        {
+          "url": "http://a.localhost:52383/a/p/2",
+          "status": 429,
+          "error": "HTTP 429"
+        }
+      ]
+    },
+    "cold_start": {
+      "elapsed_s": 0.58,
+      "pages_fetched": 9,
+      "useful_pages": 8,
+      "failed_pages": 1,
+      "queue_remaining": 3,
+      "workers": 4,
+      "max_per_host": 1,
+      "keepalive": true,
+      "brain_enabled": true,
+      "max_concurrency_global": 3,
+      "max_concurrency_per_host": {
+        "a.localhost:52677": 1,
+        "b.localhost:52678": 1,
+        "c.localhost:52679": 1
+      },
+      "server_total_requests": 9,
+      "server_tcp_connections_accepted": 3,
+      "server_tcp_reuse_rate": 0.6667,
+      "pool_connections_created": 3,
+      "pool_connections_reused": 6,
+      "pool_tcp_reuse_rate": 0.6667,
+      "per_host": {
+        "a": {
+          "requests": 1,
+          "tcp_connections_accepted": 1,
+          "requests_per_tcp_connection": 1.0,
+          "server_max_concurrent_requests": 1
+        },
+        "b": {
+          "requests": 4,
+          "tcp_connections_accepted": 1,
+          "requests_per_tcp_connection": 4.0,
+          "server_max_concurrent_requests": 1
+        },
+        "c": {
+          "requests": 4,
+          "tcp_connections_accepted": 1,
+          "requests_per_tcp_connection": 4.0,
+          "server_max_concurrent_requests": 1
+        }
+      },
+      "failed_page_details": [
+        {
+          "url": "http://a.localhost:52677/a/p/1",
+          "status": 429,
+          "error": "HTTP 429"
+        }
+      ],
+      "description": "新路径冷启动直接撞 429（无预热）：首次 429 触发熔断并隔离故障站",
+      "warmup": null,
+      "measured_elapsed_s": 0.5785,
+      "max_pages": 9,
+      "healthy_capacity": 8,
+      "a_requests": 1,
+      "a_failed_pages": 1,
+      "state_after_cold": "OPEN",
+      "cooldown_until_ts": 1798789998.577862,
+      "site_states": {
+        "a.localhost:52677": "OPEN",
+        "b.localhost:52678": "HEALTHY",
+        "c.localhost:52679": "HEALTHY"
+      },
+      "anomaly_decisions": [
+        {
+          "id": 2,
+          "ts": 1798789968.577862,
+          "host": "a.localhost:52677",
+          "kind": "state_change",
+          "from_state": "HEALTHY",
+          "to_state": "OPEN",
+          "reason": "HTTP 429 请求过多；进入熔断冷却 30s（来源：Retry-After，第 1 次连续熔断）",
+          "details": {
+            "consecutive_opens": 1,
+            "cooldown_s": 30.0,
+            "cooldown_source": "Retry-After",
+            "cooldown_until_ts": 1798789998.577862,
+            "reason": "HTTP 429 请求过多；进入熔断冷却 30s（来源：Retry-After，第 1 次连续熔断）"
+          }
+        }
+      ]
+    },
+    "after": {
+      "elapsed_s": 0.6,
+      "pages_fetched": 8,
+      "useful_pages": 8,
+      "failed_pages": 0,
+      "queue_remaining": 4,
+      "workers": 4,
+      "max_per_host": 1,
+      "keepalive": true,
+      "brain_enabled": true,
+      "max_concurrency_global": 2,
+      "max_concurrency_per_host": {
+        "b.localhost:52687": 1,
+        "c.localhost:52688": 1
+      },
+      "server_total_requests": 9,
+      "server_tcp_connections_accepted": 3,
+      "server_tcp_reuse_rate": 0.6667,
+      "pool_connections_created": 2,
+      "pool_connections_reused": 6,
+      "pool_tcp_reuse_rate": 0.75,
+      "per_host": {
+        "a": {
+          "requests": 1,
+          "tcp_connections_accepted": 1,
+          "requests_per_tcp_connection": 1.0,
+          "server_max_concurrent_requests": 1
+        },
+        "b": {
+          "requests": 4,
+          "tcp_connections_accepted": 1,
+          "requests_per_tcp_connection": 4.0,
+          "server_max_concurrent_requests": 1
+        },
+        "c": {
+          "requests": 4,
+          "tcp_connections_accepted": 1,
+          "requests_per_tcp_connection": 4.0,
+          "server_max_concurrent_requests": 1
+        }
+      },
+      "failed_page_details": [],
+      "description": "新路径热态（预热已熔断）：正式阶段对故障站零请求，已熔断状态无额外打扰",
+      "warmup": {
+        "elapsed_s": 0.13,
+        "a_requests": 1,
+        "a_failed_pages": 1,
+        "state_after_warmup": "OPEN",
+        "cooldown_until_ts": 1798789999.172647,
+        "decisions": [
+          {
+            "id": 1,
+            "ts": 1798789969.172647,
+            "host": "a.localhost:52686",
+            "kind": "state_change",
+            "from_state": "HEALTHY",
+            "to_state": "OPEN",
+            "reason": "HTTP 429 请求过多；进入熔断冷却 30s（来源：Retry-After，第 1 次连续熔断）",
+            "details": {
+              "consecutive_opens": 1,
+              "cooldown_s": 30.0,
+              "cooldown_source": "Retry-After",
+              "cooldown_until_ts": 1798789999.172647,
+              "reason": "HTTP 429 请求过多；进入熔断冷却 30s（来源：Retry-After，第 1 次连续熔断）"
+            }
+          }
+        ]
+      },
+      "main_elapsed_measured_s": 0.6072,
+      "main_max_pages": 8,
+      "a_requests_during_main": 0,
+      "a_requests_total_including_warmup": 1,
+      "site_states": {
+        "a.localhost:52686": "OPEN",
+        "b.localhost:52687": "HEALTHY",
+        "c.localhost:52688": "HEALTHY"
+      },
+      "anomaly_decisions": [
+        {
+          "id": 1,
+          "ts": 1798789969.172647,
+          "host": "a.localhost:52686",
+          "kind": "state_change",
+          "from_state": "HEALTHY",
+          "to_state": "OPEN",
+          "reason": "HTTP 429 请求过多；进入熔断冷却 30s（来源：Retry-After，第 1 次连续熔断）",
+          "details": {
+            "consecutive_opens": 1,
+            "cooldown_s": 30.0,
+            "cooldown_source": "Retry-After",
+            "cooldown_until_ts": 1798789999.172647,
+            "reason": "HTTP 429 请求过多；进入熔断冷却 30s（来源：Retry-After，第 1 次连续熔断）"
+          }
+        }
+      ]
+    }
+  }
+}

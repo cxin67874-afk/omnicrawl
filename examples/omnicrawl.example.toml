@@ -1,0 +1,29 @@
+# OmniCrawl 任务配置示例（纯 TOML，显式 CLI 参数优先于此文件）
+# 安全红线：禁止在配置文件中写入明文 headers / token / cookie / password！
+# 请改用 header_env 或 bearer_env 引用环境变量。
+
+[crawl]
+urls = ["https://example.com/"]
+out = "./omnicrawl-output/example"
+max_pages = 50
+max_depth = 2
+pace = "polite"          # polite（默认）/ balanced / fast（风险自担）
+# rps = 2.0              # 可选：按单站每秒最大请求数限制（与 delay 二选一）
+# workers = 4            # 可选：覆盖全局并发上限
+# max_per_host = 1       # 可选：覆盖单站并发上限
+# include = ["/blog/"]
+exclude = ["/tag/", "/page/"]
+respect_robots = true
+sitemap = false
+export_csv = true
+resume = false
+
+# 仅在需要访问自有/已授权站点时开启（值从环境变量读取，绝不落盘到报告）
+# bearer_env = "MY_SITE_TOKEN"
+# header_env = ["X-Client-ID=MY_CLIENT_ID"]
+
+[crawl.fields]
+description = "meta:description"
+author = "jsonld:author.name"
+heading = "tag:h1"
+# category = "ssr:props.pageProps.article.category"
